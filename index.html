@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fiolet Shoes — Oyoq Kiyimlar Do‘koni</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #120e16;
+        color: #f5f3f7;
+      }
+      header {
+        background: linear-gradient(135deg, #2d0b36 0%, #5b1865 100%);
+        color: white;
+        padding: 22px 18px;
+        text-align: center;
+        position: relative;
+        border-bottom: 2px solid #d4af37;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: 2px;
+        color: #f7d060;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      }
+      header p {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: #e9d5ff;
+      }
+      .admin-open-btn {
+        position: absolute;
+        top: 18px;
+        right: 15px;
+        background: rgba(212, 175, 55, 0.15);
+        color: #f7d060;
+        border: 1px solid #d4af37;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: bold;
+      }
+      .container {
+        max-width: 900px;
+        margin: 24px auto;
+        padding: 0 15px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+      }
+      .card {
+        background: #1e1726;
+        border: 1px solid #382947;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: #d4af37;
+      }
+      .card img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        cursor: zoom-in;
+      }
+      .card-body {
+        padding: 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .title {
+        font-size: 18px;
+        font-weight: bold;
+        margin: 0 0 8px;
+        color: #ffffff;
+      }
+      .price {
+        color: #f7d060;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+      .sizes {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .size-btn {
+        width: 38px;
+        height: 36px;
+        border: 1px solid #4c3861;
+        background: #291f33;
+        color: #e2d9eb;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        font-size: 14px;
+      }
+      .size-btn.active {
+        background: #d4af37;
+        color: #120e16;
+        border-color: #f7d060;
+      }
+      .order-btn {
+        background: linear-gradient(135deg, #d4af37 0%, #f3c64f 100%);
+        color: #120e16;
+        border: none;
+        padding: 13px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+      }
+      .order-btn:hover {
+        opacity: 0.92;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.82);
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        box-sizing: border-box;
+        z-index: 100;
+        overflow-y: auto;
+      }
+      .modal-box {
+        background: #1e1726;
+        color: #f5f3f7;
+        border: 1px solid #d4af37;
+        padding: 20px;
+        border-radius: 14px;
+        width: 100%;
+        max-width: 420px;
+        position: relative;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-box h3 {
+        margin-top: 0;
+        color: #f7d060;
+      }
+      .detail-img {
+        width: 100%;
+        max-height: 360px;
+        object-fit: contain;
+        border-radius: 8px;
+        background: #120e16;
+        margin-bottom: 12px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin: 6px 0 12px;
+        border: 1px solid #4c3861;
+        background: #291f33;
+        color: #ffffff;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .cancel-btn {
+        background: #382947;
+        color: #e2d9eb;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        flex: 1;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .admin-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #382947;
+        font-size: 14px;
+      }
+      .del-btn {
+        background: #d93025;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>FIOLET SHOES</h1>
+      <p>O‘zbekiston bo‘ylab yetkazib berish</p>
+      <button class="admin-open-btn" onclick="openAdminAuth()">🔒 Admin</button>
+    </header>
+
+    <div class="container" id="products"></div>
+  </body>
+</html>
+<div
+  class="modal"
+  id="authModal"
+  onclick="if (event.target === this) closeAuth();"
+>
+  <div class="modal-box" style="max-width: 340px">
+    <h3>Admin kirish</h3>
+    <p style="font-size: 13px; color: #cbbad9">
+      Faqat do‘kon egasi uchun. Parolni kiriting:
+    </p>
+    <input
+      type="password"
+      id="adminPassInput"
+      placeholder="Parolni yozing..."
+    />
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeAuth()">Bekor qilish</button>
+      <button class="order-btn" style="flex: 1" onclick="checkAdminPass()">
+        Kirish
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="adminPanelModal">
+  <div class="modal-box">
+    <h3>Yangi oyoq kiyim qo‘shish</h3>
+    <label>Rasm tanlang:</label>
+    <input type="file" id="newImgFile" accept="image/*" />
+    <label>Oyoq kiyim nomi:</label>
+    <input type="text" id="newTitle" placeholder="Masalan: Qishki Qora Etik" />
+    <label>Narxi:</label>
+    <input type="text" id="newPrice" placeholder="Masalan: 650 000 so‘m" />
+    <label>Razmerlar (vergul bilan yozing):</label>
+    <input
+      type="text"
+      id="newSizes"
+      placeholder="Masalan: 36, 37, 38, 39, 40"
+    />
+    <div class="modal-actions" style="margin-bottom: 18px">
+      <button class="cancel-btn" onclick="closeAdminPanel()">Yopish</button>
+      <button class="order-btn" style="flex: 2" onclick="addNewShoe()">
+        + Saytga qo‘shish
+      </button>
+    </div>
+    <h4
+      style="
+        margin: 10px 0 8px;
+        border-top: 1px solid #382947;
+        padding-top: 10px;
+        color: #f7d060;
+      "
+    >
+      Saytdagi barcha mollar:
+    </h4>
+    <div id="adminItemsList"></div>
+  </div>
+</div>
+<div
+  class="modal"
+  id="detailModal"
+  onclick="if (event.target === this) closeDetail();"
+>
+  <div class="modal-box">
+    <img id="detailImg" class="detail-img" src="" alt="" />
+    <h3 id="detailTitle" style="margin-bottom: 5px"></h3>
+    <div id="detailPrice" class="price"></div>
+    <div style="font-size: 13px; margin-bottom: 6px; color: #cbbad9">
+      Razmerni tanlang:
+    </div>
+    <div class="sizes" id="detailSizes"></div>
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeDetail()">Yopish</button>
+      <button class="order-btn" style="flex: 2" onclick="goToOrderFromDetail()">
+        Buyurtma berish
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="orderModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Buyurtma berish</h3>
+    <p id="modalDetails" style="font-size: 14px; color: #cbbad9"></p>
+
+    <label>Ism va familiyangiz:</label>
+    <input type="text" id="custName" placeholder="Masalan: Jasur Karimov" />
+
+    <label>Telefon raqamingiz:</label>
+    <input type="tel" id="custPhone" placeholder="+998 90 123 45 67" />
+
+    <label>Yetkazib berish turi:</label>
+    <select id="deliveryType" onchange="toggleDeliveryFields()">
+      <option value="Toshkent (Yandex Delivery)">
+        Toshkent shahri (Yandex Delivery)
+      </option>
+      <option value="Viloyat (BTS Express pochta)">
+        Viloyatlar (BTS Express pochta)
+      </option>
+    </select>
+
+    <div id="toshkentBox">
+      <label>Toshkent manzilingiz (Tuman, ko‘cha, uy):</label>
+      <input
+        type="text"
+        id="custAddress"
+        placeholder="Iltimos uy manzilingizni to'liq kiritin
+      "
+      />
+    </div>
+
+    <div id="btsBox" style="display: none">
+      <label>Viloyatni tanlang:</label>
+      <select id="regionSelect" onchange="loadBtsBranches()">
+        <option value="Samarqand">Samarqand viloyati</option>
+        <option value="Buxoro">Buxoro viloyati</option>
+        <option value="Farg‘ona">Farg‘ona viloyati</option>
+        <option value="Andijon">Andijon viloyati</option>
+        <option value="Namangan">Namangan viloyati</option>
+        <option value="Qashqadaryo">Qashqadaryo viloyati</option>
+        <option value="Surxondaryo">Surxondaryo viloyati</option>
+        <option value="Xorazm">Xorazm viloyati</option>
+        <option value="Navoiy">Navoiy viloyati</option>
+        <option value="Jizzax">Jizzax viloyati</option>
+        <option value="Sirdaryo">Sirdaryo viloyati</option>
+        <option value="Toshkent viloyati">Toshkent viloyati</option>
+        <option value="Qoraqalpog‘iston">Qoraqalpog‘iston Respublikasi</option>
+      </select>
+
+      <label>O‘zingizga yaqin BTS filialini tanlang:</label>
+      <select id="branchSelect" onchange="checkOtherBranch()"></select>
+
+      <input
+        type="text"
+        id="customBranchInput"
+        style="display: none"
+        placeholder="Tuman va BTS filiali nomini yozing..."
+      />
+      <div style="margin-bottom: 12px; font-size: 12px">
+        <a
+          href="https://bts.uz"
+          target="_blank"
+          style="color: #f7d060; font-weight: bold"
+          >📍 Barcha BTS filiallarini xaritada ko‘rish</a
+        >
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeModal()">Bekor qilish</button>
+      <button class="order-btn" style="flex: 2" onclick="sendOrder()">
+        Tel / Telegram orqali buyurtma
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+    var ADMIN_PASSWORD = "BEGZOD7070";
+
+    var btsData = {
+        "Samarqand": ["Samarqand sh. (Markaziy / Registon)", "Samarqand sh. (Vokzal / Gagarin)", "Urgut BTS filiali", "Kattaqo‘rg‘on BTS filiali", "Oqdaryo / Bulung‘ur BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Buxoro": ["Buxoro sh. (Markaziy / 5-mikrorayon)", "Buxoro sh. (Kogon yo‘li)", "G‘ijduvon BTS filiali", "Kogon BTS filiali", "Qorako‘l / Romitan BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Farg‘ona": ["Farg‘ona sh. (Markaziy)", "Qo‘qon sh. (Markaziy BTS)", "Marg‘ilon BTS filiali", "Quvasoy / Rishton BTS", "Beshariq / Bag‘dod BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Andijon": ["Andijon sh. (Markaziy / Eski shahar)", "Andijon sh. (Yangi bozor)", "Asaka BTS filiali", "Shahrixon BTS filiali", "Xonobod / Qo‘rg‘ontepa BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Namangan": ["Namangan sh. (Markaziy / Chorsu)", "Namangan sh. (Davlatobod)", "Chust BTS filiali", "Pop / Kosonsoy BTS", "Uchqo‘rg‘on / To‘raqo‘rg‘on BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Qashqadaryo": ["Qarshi sh. (Markaziy BTS)", "Shahrisabz BTS filiali", "Kitob / Yakkabog‘ BTS", "G‘uzor / Muborak BTS", "Koson / Chiroqchi BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Surxondaryo": ["Termiz sh. (Markaziy BTS)", "Denov BTS filiali", "Sherobod / Boysun BTS", "Jarqo‘rg‘on / Qumqo‘rg‘on BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Xorazm": ["Urganch sh. (Markaziy BTS)", "Xiva sh. BTS filiali", "Xazorasp / Pitnak BTS", "Gurlan / Shovot BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Navoiy": ["Navoiy sh. (Markaziy / TSUM)", "Zarafshon sh. BTS filiali", "Uchquduq BTS filiali", "Karmana / Qiziltepa BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Jizzax": ["Jizzax sh. (Markaziy BTS)", "G‘allaorol BTS filiali", "Zomin / Dashtobod BTS", "Paxtakor / Do‘stlik BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Sirdaryo": ["Guliston sh. (Markaziy BTS)", "Yangiyer sh. BTS filiali", "Sirdaryo tumani BTS", "Shirin / Baxt BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Toshkent viloyati": ["Chirchiq sh. BTS filiali", "Olmaliq sh. BTS filiali", "Angren sh. BTS filiali", "Bekobod sh. BTS filiali", "Yangiyo‘l / Nurafshon BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"],
+        "Qoraqalpog‘iston": ["Nukus sh. (Markaziy BTS)", "Qo‘ng‘irot BTS filiali", "To‘rtko‘l BTS filiali", "Beruniy / Xo‘jayli BTS", "Boshqa tuman BTS filiali (qo‘lda yozish)"]
+    };
+
+    var defaultItems = [
+        { id: 1, name: "Klassik Zamsh Loferlar", price: "500 000 so‘m", img: "img/image (2).jpg", sizes: [35, 36, 37, 38, 39, 40] },
+        { id: 2, name: "Sport Krossovkalar", price: "500 000 so‘m", img: "img/image (3).jpg", sizes: [36, 37, 38, 39, 40] }
+    ];
+
+    var items = JSON.parse(localStorage.getItem("fiolet_shoes")) || defaultItems;
+    var selectedSizes = {};
+    var currentItem = null;
+
+    function saveItems() {
+        localStorage.setItem("fiolet_shoes", JSON.stringify(items));
+    }
+
+    function renderProducts() {
+        var container = document.getElementById("products");
+        container.innerHTML = "";
+        for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+            if (!selectedSizes[item.id]) selectedSizes[item.id] = item.sizes[0];
+            var sizesHtml = "";
+            for (var j = 0; j < item.sizes.length; j++) {
+                var s = item.sizes[j];
+                var activeClass = (selectedSizes[item.id] == s) ? "active" : "";
+                sizesHtml += '<button class="size-btn ' + activeClass + '" onclick="pickSize(' + item.id + ', \'' + s + '\')">' + s + '</button>';
+            }
+            container.innerHTML +=
+                '<div class="card">' +
+                    '<img src="' + item.img + '" alt="' + item.name + '" onclick="openDetail(' + item.id + ')">' +
+                    '<div class="card-body">' +
+                        '<div>' +
+                            '<div class="title">' + item.name + '</div>' +
+                            '<div class="price">' + item.price + '</div>' +
+                            '<div style="font-size:13px; margin-bottom:6px; color:#cbbad9;">Razmerni tanlang:</div>' +
+                            '<div class="sizes">' + sizesHtml + '</div>' +
+                        '</div>' +
+                        '<button class="order-btn" onclick="openModal(' + item.id + ')">Buyurtma berish</button>' +
+                    '</div>' +
+                '</div>';
+        }
+    }
+
+    function toggleDeliveryFields() {
+        var type = document.getElementById("deliveryType").value;
+        if (type.indexOf("Yandex") !== -1) {
+            document.getElementById("toshkentBox").style.display = "block";
+            document.getElementById("btsBox").style.display = "none";
+        } else {
+            document.getElementById("toshkentBox").style.display = "none";
+            document.getElementById("btsBox").style.display = "block";
+            loadBtsBranches();
+        }
+    }
+
+    function loadBtsBranches() {
+        var region = document.getElementById("regionSelect").value;
+        var branches = btsData[region] || [];
+        var html = "";
+        for (var i = 0; i < branches.length; i++) {
+            html += '<option value="' + branches[i] + '">' + branches[i] + '</option>';
+        }
+        document.getElementById("branchSelect").innerHTML = html;
+        checkOtherBranch();
+    }
+
+    function checkOtherBranch() {
+        var val = document.getElementById("branchSelect").value;
+        document.getElementById("customBranchInput").style.display = (val.indexOf("qo‘lda yozish") !== -1) ? "block" : "none";
+    }
+    function openAdminAuth() {
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("authModal").style.display = "flex";
+    }
+    function closeAuth() { document.getElementById("authModal").style.display = "none"; }
+
+    function checkAdminPass() {
+        if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
+            closeAuth();
+            renderAdminList();
+            document.getElementById("adminPanelModal").style.display = "flex";
+        } else {
+            alert("Parol noto‘g‘ri! Qayta urinib ko‘ring.");
+        }
+    }
+
+    function closeAdminPanel() { document.getElementById("adminPanelModal").style.display = "none"; }
+
+    function renderAdminList() {
+        var html = "";
+        for (var i = 0; i < items.length; i++) {
+            html += '<div class="admin-item">' +
+                '<span><b>' + items[i].name + '</b> — ' + items[i].price + '</span>' +
+                '<button class="del-btn" onclick="deleteShoe(' + items[i].id + ')">O‘chirish</button>' +
+                '</div>';
+        }
+        document.getElementById("adminItemsList").innerHTML = html;
+    }
+
+    function addNewShoe() {
+        var fileInput = document.getElementById("newImgFile");
+        var name = document.getElementById("newTitle").value.trim();
+        var price = document.getElementById("newPrice").value.trim();
+        var sizesStr = document.getElementById("newSizes").value.trim();
+        if (!fileInput.files[0] || !name || !price || !sizesStr) {
+            alert("Barcha maydonlarni to‘ldiring!");
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var tempImg = new Image();
+            tempImg.onload = function() {
+                var canvas = document.createElement("canvas");
+                var maxW = 600;
+                var scale = maxW / tempImg.width;
+                canvas.width = maxW;
+                canvas.height = tempImg.height * scale;
+                var ctx = canvas.getContext("2d");
+                ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+                var compressedImg = canvas.toDataURL("image/jpeg", 0.75);
+
+                var rawSizes = sizesStr.split(",");
+                var sizesArr = [];
+                for (var i = 0; i < rawSizes.length; i++) {
+                    var trimmed = rawSizes[i].trim();
+                    if (trimmed !== "") sizesArr.push(trimmed);
+                }
+                items.unshift({ id: Date.now(), name: name, price: price, img: compressedImg, sizes: sizesArr });
+                saveItems();
+                renderProducts();
+                renderAdminList();
+                document.getElementById("newImgFile").value = "";
+                document.getElementById("newTitle").value = "";
+                document.getElementById("newPrice").value = "";
+                document.getElementById("newSizes").value = "";
+                alert("Yangi oyoq kiyim saytga qo‘shildi!");
+            };
+            tempImg.src = e.target.result;
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+    }
+
+    function deleteShoe(id) {
+        if (confirm("Bu oyoq kiyimni saytdan o‘chirmoqchimisiz?")) {
+            items = items.filter(function(i) { return i.id !== id; });
+            saveItems();
+            renderProducts();
+            renderAdminList();
+        }
+    }
+
+    function pickSize(id, size) {
+        selectedSizes[id] = size;
+        renderProducts();
+        if (document.getElementById("detailModal").style.display === "flex" && currentItem && currentItem.id === id) {
+            openDetail(id);
+        }
+    }
+
+    function openDetail(id) {
+        currentItem = items.find(function(i) { return i.id === id; });
+        document.getElementById("detailImg").src = currentItem.img;
+        document.getElementById("detailTitle").innerText = currentItem.name;
+        document.getElementById("detailPrice").innerText = currentItem.price;
+        var sizesHtml = "";
+        for (var i = 0; i < currentItem.sizes.length; i++) {
+            var s = currentItem.sizes[i];
+            var activeClass = (selectedSizes[id] == s) ? "active" : "";
+            sizesHtml += '<button class="size-btn ' + activeClass + '" onclick="pickSize(' + id + ', \'' + s + '\')">' + s + '</button>';
+        }
+        document.getElementById("detailSizes").innerHTML = sizesHtml;
+        document.getElementById("detailModal").style.display = "flex";
+    }
+
+    function closeDetail() { document.getElementById("detailModal").style.display = "none"; }
+    function goToOrderFromDetail() { closeDetail(); openModal(currentItem.id); }
+
+    function openModal(id) {
+        currentItem = items.find(function(i) { return i.id === id; });
+        document.getElementById("modalTitle").innerText = currentItem.name;
+        document.getElementById("modalDetails").innerText = "Narxi: " + currentItem.price + " | Razmer: " + selectedSizes[id];
+        document.getElementById("orderModal").style.display = "flex";
+        toggleDeliveryFields();
+    }
+    function closeModal() { document.getElementById("orderModal").style.display = "none"; }
+
+    function sendOrder() {
+        var name = document.getElementById("custName").value.trim();
+        var phone = document.getElementById("custPhone").value.trim();
+        var delivery = document.getElementById("deliveryType").value;
+        var finalAddress = "";
+
+        if (delivery.indexOf("Yandex") !== -1) {
+            finalAddress = document.getElementById("custAddress").value.trim();
+        } else {
+            var region = document.getElementById("regionSelect").value;
+            var branch = document.getElementById("branchSelect").value;
+            var custom = document.getElementById("customBranchInput").value.trim();
+            finalAddress = (branch.indexOf("qo‘lda yozish") !== -1) ? (region + " viloyati, " + custom) : (region + " viloyati, " + branch);
+        }
+
+        if (!name || !phone || !finalAddress) {
+            alert("Iltimos, barcha katakchalarni to‘ldiring!");
+            return;
+        }
+
+        alert(
+            "NAMUNA BUYURTMA TAYYOR!\n\n" +
+            "Model: " + currentItem.name + "\n" +
+            "Razmer: " + selectedSizes[currentItem.id] + "\n" +
+            "Narxi: " + currentItem.price + "\n" +
+            "Mijoz: " + name + " (" + phone + ")\n" +
+            "Yetkazish: " + delivery + "\n" +
+            "Manzil: " + finalAddress
+        );
+        closeModal();
+    }
+
+    renderProducts();
+</script>
+</body>
+</html>
